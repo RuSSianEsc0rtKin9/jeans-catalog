@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог джинс | Добавь свои фото</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #fef9f2;
+        }
+
+        header {
+            background: #2c3e2f;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .back-home {
+            display: inline-block;
+            background: #e9c46a;
+            color: #2c3e2f;
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .back-home:hover {
+            background: #f4a261;
+            color: white;
+        }
+
+        .instruction {
+            background: #e9ecef;
+            max-width: 1300px;
+            margin: 1.5rem auto;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            border-left: 5px solid #e9c46a;
+        }
+
+        .instruction h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e2f;
+        }
+
+        .instruction code {
+            background: #2c3e2f;
+            color: #e9c46a;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-family: monospace;
+        }
+
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .jean-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .jean-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .jean-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            background: #f0f0f0;
+        }
+
+        .info {
+            padding: 1rem 1.2rem 1.4rem;
+        }
+
+        .info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+            color: #1e2a2e;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #b45f2b;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .desc {
+            color: #4a4a4a;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        footer {
+            text-align: center;
+            background: #e2ddd5;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>📸 Каталог джинсов</h1>
+    <a href="index.html" class="back-home">← На главную</a>
+</header>
+
+<div class="catalog">
+
+    <!-- 1 -->
+    <div class="jean-card">
+        <img src="images/1.jpg" alt="Классические синие">
+        <div class="info">
+            <h3>Классические синие</h3>
+            <div class="price">5 990 ₽</div>
+            <div class="desc">Прямой крой, 100% хлопок. Идеальная посадка.</div>
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="jean-card">
+        <img src="images/2.jpg" alt="Mom Fit">
+        <div class="info">
+            <h3>Mom Fit</h3>
+            <div class="price">6 490 ₽</div>
+            <div class="desc">Завышенная талия, мягкий деним.</div>
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="jean-card">
+        <img src="images/3.jpg" alt="Скинни черные">
+        <div class="info">
+            <h3>Скинни черные</h3>
+            <div class="price">5 490 ₽</div>
+            <div class="desc">Эластичный деним, идеально под обувь.</div>
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="jean-card">
+        <img src="images/4.jpg" alt="Карго деним">
+        <div class="info">
+            <h3>Карго деним</h3>
+            <div class="price">7 290 ₽</div>
+            <div class="desc">Свободные, с накладными карманами.</div>
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="jean-card">
+        <img src="images/5.jpg" alt="Выбеленные">
+        <div class="info">
+            <h3>Выбеленные</h3>
+            <div class="price">6 990 ₽</div>
+            <div class="desc">Винтажная стирка, легкие потертости.</div>
+        </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="jean-card">
+        <img src="images/6.jpg" alt="Высокая талия">
+        <div class="info">
+            <h3>Высокая талия</h3>
+            <div class="price">8 190 ₽</div>
+            <div class="desc">Необработанный край, японский деним.</div>
+        </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="jean-card">
+        <img src="images/7.jpg" alt="Серые узкие">
+        <div class="info">
+            <h3>Серые узкие</h3>
+            <div class="price">5 290 ₽</div>
+            <div class="desc">Универсальные, под пиджак и кеды.</div>
+        </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="jean-card">
+        <img src="images/8.jpg" alt="Рваные">
+        <div class="info">
+            <h3>Рваные</h3>
+            <div class="price">6 790 ₽</div>
+            <div class="desc">Хэндмейд порезы, современный стиль.</div>
+        </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="jean-card">
+        <img src="images/9.jpg" alt="Белые летние">
+        <div class="info">
+            <h3>Белые летние</h3>
+            <div class="price">5 990 ₽</div>
+            <div class="desc">Легкий деним, отлично для жары.</div>
+        </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="jean-card">
+        <img src="images/10.jpg" alt="Широкие">
+        <div class="info">
+            <h3>Широкие</h3>
+            <div class="price">7 490 ₽</div>
+            <div class="desc">Широкие штанины, необработанный низ.</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

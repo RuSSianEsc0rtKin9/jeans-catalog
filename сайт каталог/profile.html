@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #eef0f2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 48px;
+            padding: 2rem;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e2f;
+        }
+
+        .avatar {
+            font-size: 5rem;
+            margin: 1rem 0;
+        }
+
+        .input-group {
+            text-align: left;
+            margin: 1.5rem 0;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #2d3e40;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 28px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #e9c46a;
+            box-shadow: 0 0 0 3px rgba(233,196,106,0.2);
+        }
+
+        button {
+            background: #2c3e2f;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #1e5a2a;
+            transform: scale(0.98);
+        }
+
+        .profile-card {
+            background: #fdf8ed;
+            margin-top: 2rem;
+            padding: 1.4rem;
+            border-radius: 32px;
+            border-left: 6px solid #e9c46a;
+        }
+
+        .profile-card h3 {
+            margin-bottom: 0.8rem;
+        }
+
+        .nav-home {
+            display: inline-block;
+            margin-top: 1.2rem;
+            text-decoration: none;
+            background: #e2ddd5;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            color: #1e2a2e;
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 1rem;
+            background: #dad7d0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="avatar">🧑‍🤝‍🧑</div>
+    <h1>Личный профиль</h1>
+    <p>Заполни свои имя и фамилию</p>
+
+    <div class="input-group">
+        <label>Имя</label>
+        <input type="text" id="firstName" placeholder="Например, Александр">
+    </div>
+    <div class="input-group">
+        <label>Фамилия</label>
+        <input type="text" id="lastName" placeholder="Например, Денисов">
+    </div>
+    <button id="saveBtn">💾 Сохранить профиль</button>
+
+    <div class="profile-card" id="displayProfile">
+        <h3>📋 Данные из профиля:</h3>
+        <p id="profileText">Имя и фамилия пока не указаны</p>
+    </div>
+
+    <a href="index.html" class="nav-home">← На главную</a>
+</div>
+
+<footer>Ваши данные сохраняются только в этом браузере</footer>
+
+<script>
+    const firstNameInp = document.getElementById('firstName');
+    const lastNameInp = document.getElementById('lastName');
+    const saveBtn = document.getElementById('saveBtn');
+    const profileText = document.getElementById('profileText');
+
+    function loadProfile() {
+        const savedName = localStorage.getItem('userFirstName');
+        const savedLastName = localStorage.getItem('userLastName');
+        if(savedName) firstNameInp.value = savedName;
+        if(savedLastName) lastNameInp.value = savedLastName;
+        if(savedName || savedLastName) {
+            profileText.innerText = `${savedName || ''} ${savedLastName || ''}`.trim() || 'Имя и фамилия не заданы';
+        } else {
+            profileText.innerText = 'Имя и фамилия пока не указаны';
+        }
+    }
+
+    function saveProfile() {
+        const firstName = firstNameInp.value.trim();
+        const lastName = lastNameInp.value.trim();
+        if(firstName === '' && lastName === '') {
+            alert('Пожалуйста, введите хотя бы имя или фамилию');
+            return;
+        }
+        localStorage.setItem('userFirstName', firstName);
+        localStorage.setItem('userLastName', lastName);
+        profileText.innerText = `${firstName} ${lastName}`.trim();
+        alert('Профиль сохранён!');
+    }
+
+    saveBtn.addEventListener('click', saveProfile);
+    loadProfile();
+</script>
+</body>
+</html>
